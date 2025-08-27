@@ -1,0 +1,120 @@
+{% extends 'base_directivos.html' %}
+{% block page_title %}Nuevo usuario{% endblock %}
+{% block content %}
+
+<style>
+.form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #4a4063;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.submit-button {
+    grid-column: span 2;
+    margin-top: 2rem;
+    justify-self: center;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    background-color: #4a4063;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #3a3053;
+    transform: translateY(-2px);
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.floating-alert {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background-color: #4a4063;
+    color: #fff;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 0.95rem;
+    z-index: 9999;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(-10px); }
+    10% { opacity: 1; transform: translateY(0); }
+    90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+</style>
+
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+    <div class="floating-alert">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="action-buttons">
+<a href="{% url 'crear_usuario' %}" class="btn btn-primary">Crear</a>
+<a href="{% url 'lista_usuarios' %}" class="btn btn-secondary">Consultar</a>
+</div>
+
+<form method="post" class="form-layout">
+{% csrf_token %}
+
+{% for field in usuario_form %}
+    <div class="form-group">
+    {{ field.label_tag }}
+    {{ field }}
+    {% if field.errors %}
+        <div style="color: red;">{{ field.errors }}</div>
+    {% endif %}
+    </div>
+{% endfor %}
+
+<button type="submit" class="submit-button">Registrar Usuario</button>
+</form>
+
+{% endblock %}

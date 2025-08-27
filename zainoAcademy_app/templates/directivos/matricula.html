@@ -1,0 +1,113 @@
+{% extends 'base_directivos.html' %}
+{% block page_title %}Matrícula{% endblock %}
+{% block content %}
+
+<style>
+  .form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #4a4063;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  .form-group input[type="file"] {
+    padding: 0.4rem;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  .submit-button {
+    grid-column: span 2;
+    margin-top: 2rem;
+    justify-self: center;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    background-color: #4a4063;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .submit-button:hover {
+    background-color: #3a3053;
+    transform: translateY(-2px);
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .form-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .submit-button {
+      grid-column: 1;
+    }
+  }
+</style>
+
+<div class="action-buttons">
+  <a href="{% url 'crear_matricula' %}" class="btn {% if request.path == '/matricula/crear/' %}btn-primary{% else %}btn-secondary{% endif %}">Crear</a>
+  <a href="{% url 'lista_matriculas' %}" class="btn {% if request.path == '/matricula/listar/' %}btn-primary{% else %}btn-secondary{% endif %}">Consultar</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="form-layout">
+  {% csrf_token %}
+
+  <div class="column">
+    <div class="form-group">{{ form.Mat_fecha.label_tag }}{{ form.Mat_fecha }}</div>
+    <div class="form-group">{{ form.Mat_estado.label_tag }}{{ form.Mat_estado }}</div>
+    <div class="form-group">{{ form.Mat_metodo_pago.label_tag }}{{ form.Mat_metodo_pago }}</div>
+    <div class="form-group">{{ form.Mat_nivel.label_tag }}{{ form.Mat_nivel }}</div>
+    <div class="form-group">{{ form.Mat_valor.label_tag }}{{ form.Mat_valor }}</div>
+    <div class="form-group">{{ form.Mat_comprobante.label_tag }}{{ form.Mat_comprobante }}</div>
+  </div>
+
+  <div class="column">
+    <div class="form-group">{{ form.Mat_valor.label_tag }}{{ form.Mat_valor }}</div>
+    <div class="form-group">{{ form.Mat_fecha_pago.label_tag }}{{ form.Mat_fecha_pago }}</div>
+    <div class="form-group">{{ form.Mat_nivel.label_tag }}{{ form.Mat_nivel }}</div>
+    <div class="form-group">{{ form.Directivos_Dir_id.label_tag }}{{ form.Directivos_Dir_id }}</div>
+    <div class="form-group">{{ form.Estudiantes_Est_id.label_tag }}{{ form.Estudiantes_Est_id }}</div> <!-- ← Corregido aquí -->
+  </div>
+
+  <button type="submit" class="submit-button">Registrar Matrícula</button>
+</form>
+
+{% endblock %}

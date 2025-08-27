@@ -1,0 +1,87 @@
+{% extends 'base_directivos.html' %}
+{% block page_title %}Registrar Directivo{% endblock %}
+{% block content %}
+
+<style>
+.form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #4a4063;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.submit-button {
+    grid-column: span 2;
+    margin-top: 2rem;
+    justify-self: center;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    background-color: #4a4063;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #3a3053;
+    transform: translateY(-2px);
+}
+</style>
+
+<h2 style="text-align:center;">Registrar Datos del Directivo para: {{ usuario.Us_nombre }}</h2>
+
+<form method="post" class="form-layout">
+{% csrf_token %}
+<div class="column">
+    <div class="form-group">
+    {{ directivo_form.Dir_cargo.label_tag }}
+    {{ directivo_form.Dir_cargo }}
+    </div>
+    <div class="form-group">
+    {{ directivo_form.Us_id.label_tag }}
+    {{ directivo_form.Us_id }}
+    </div>
+</div>
+
+<div class="column">
+    <div class="form-group">
+    {{ directivo_form.Dir_telefono.label_tag }}
+    {{ directivo_form.Dir_telefono }}
+    </div>
+</div>
+
+<button type="submit" class="submit-button">Registrar Directivo</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base_directivos.html' %}
+{% block page_title %}Materia{% endblock %}
+{% block content %}
+
+<style>
+  .form-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 3rem;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    max-width: 470px;
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #4a4063;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  .submit-button {
+    align-self: center;
+    margin-top: 2rem;
+    padding: 1rem 3rem; /* ← igual que matrícula */
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    background-color: #4a4063;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-align: center;
+  }
+
+  .submit-button:hover {
+    background-color: #3a3053;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .form-layout {
+      padding: 1rem;
+    }
+
+    .form-group {
+      max-width: 100%;
+    }
+  }
+</style>
+
+<h2 style="text-align:center;">Editar Materia</h2>
+
+<form method="post" class="form-layout">
+  {% csrf_token %}
+
+  <div class="form-group">
+    <label for="id_Cur_nombre">Nombre de la materia:</label>
+    {{ form.Mtr_nombre }}
+  </div>
+
+  <div class="form-group">
+    <label for="id_Cur_nombre">Curso:</label>
+    {{ form.Curso_Cur_id }}
+  </div>
+
+  <button type="submit" class="submit-button">Guardar cambios</button>
+</form>
+
+{% endblock %}

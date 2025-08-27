@@ -1,0 +1,203 @@
+{% extends 'base_directivos.html' %}
+{% block page_title %}Matrícula{% endblock %}
+{% block content %}
+
+<style>
+  .search-container {
+    margin: 2rem auto 1rem;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .search-box {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: "Comfortaa", sans-serif;
+    background-color: #ffffff;
+  }
+
+  .table-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #6c757d;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  th, td {
+    padding: 1rem;
+    border: 1px solid #6c757d;
+    text-align: center;
+    color: #4a4063;
+    vertical-align: middle;
+  }
+
+  th {
+    background-color: #f8f9fa;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f8f9fa;
+  }
+
+  tr:hover {
+    background-color: #e9ecef;
+    transition: background-color 0.3s ease;
+  }
+
+  .no-activities {
+    text-align: center;
+    padding: 2rem;
+    color: #6c757d;
+    font-style: italic;
+  }
+
+  .actions-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .icon-btn {
+    font-size: 1.2rem;
+    color: #4a4063;
+    text-decoration: none;
+    padding: 0.3rem;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: center;
+  }
+
+  .icon-btn:hover {
+    transform: scale(1.2);
+  }
+
+  .icon-btn .material-icons-outlined {
+    font-size: 24px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 24px;
+    background-color: #6c757d;
+  }
+
+  .floating-alert {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background-color: #4a4063;
+    color: #fff;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 0.95rem;
+    z-index: 9999;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: fadeInOut 3s forwards;
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(-10px); }
+    10% { opacity: 1; transform: translateY(0); }
+    90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+</style>
+
+<!-- Alertas (mensajes de éxito, error, etc.) -->
+{% if messages %}
+  <div class="message-container">
+    {% for message in messages %}
+      <div class="floating-alert">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- Botones de acción -->
+<div class="action-buttons">
+  <a href="{% url 'crear_matricula' %}" class="btn {% if request.resolver_match.url_name == 'crear_matricula' %}btn-primary{% else %}btn-secondary{% endif %}">Crear</a>
+  <a href="{% url 'lista_matriculas' %}" class="btn {% if request.resolver_match.url_name == 'lista_matriculas' %}btn-primary{% else %}btn-secondary{% endif %}">Consultar</a>
+</div>
+
+
+<!-- Buscador -->
+<div class="search-container">
+  <input type="search" class="search-box" placeholder="Buscar Matrícula..." id="searchInput">
+</div>
+
+<!-- Tabla -->
+<div class="table-container">
+  <table id="matriculaTable">
+    <thead>
+      <tr>
+        <th>Estudiante</th>
+        <th>Directivo</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Método de pago</th>
+        <th>Valor</th>
+        <th>Fecha de pago</th>
+        <th>Nivel</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for mat in matricula %}
+      <tr>
+        <td>{{ mat.Estudiantes_Est_id }}</td>
+        <td>{{ mat.Directivos_Dir_id }}</td>
+        <td>{{ mat.Mat_fecha }}</td>
+        <td>{{ mat.Mat_estado }}</td>
+        <td>{{ mat.Mat_metodo_pago }}</td>
+        <td>{{ mat.Mat_valor }}</td>
+        <td>{{ mat.Mat_fecha_pago }}</td>
+        <td>{{ mat.Mat_nivel }}</td>
+        <td class="actions-cell">
+          <a href="{% url 'editar_matricula' mat.pk %}" class="icon-btn" title="Editar">
+            <span class="material-icons-outlined">edit</span>
+          </a>
+          <div class="divider"></div>
+          <a href="{% url 'eliminar_matricula' mat.pk %}"
+            class="icon-btn"
+            title="Eliminar"
+            onclick="return confirm('¿Estás seguro de eliminar esta matrícula?');">
+            <span class="material-icons-outlined">delete</span>
+        </a>
+
+
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9" class="no-activities">No hay matrículas registradas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Buscador JS -->
+<script>
+  document.getElementById('searchInput').addEventListener('keyup', function () {
+    const searchValue = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#matriculaTable tbody tr');
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(searchValue) ? '' : 'none';
+    });
+  });
+</script>
+
+{% endblock %}

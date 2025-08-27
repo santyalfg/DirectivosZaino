@@ -1,0 +1,91 @@
+{% extends 'base_directivos.html' %}
+{% block page_title %}Usuario{% endblock %}
+{% block content %}
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+    <div class="floating-alert">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<style>
+.form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #4a4063;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.submit-button {
+    grid-column: span 2;
+    margin-top: 2rem;
+    justify-self: center;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    background-color: #4a4063;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #3a3053;
+    transform: translateY(-2px);
+}
+</style>
+
+<h2 style="text-align:center;">Editar Usuario</h2>
+<div class="edit-delete-container"></div>
+<form method="post" class="form-layout">
+{% csrf_token %}
+<div class="column">
+    <div class="form-group">{{ form.Us_nombre.label_tag }}{{ form.Us_nombre }}</div>
+    <div class="form-group">{{ form.Us_contraseña.label_tag }}{{ form.Us_contraseña }}</div>
+    <div class="form-group">{{ form.fecha_registro.label_tag }}{{ form.fecha_registro }}</div>
+    <div class="form-group">{{ form.estado.label_tag }}{{ form.estado }}</div>
+</div>
+
+<div class="column">
+    <div class="form-group">{{ form.documento.label_tag }}{{ form.documento }}</div>
+    <div class="form-group">{{ form.genero.label_tag }}{{ form.genero }}</div>
+    <div class="form-group">{{ form.correo.label_tag }}{{ form.correo }}</div>
+    <div class="form-group">{{ form.TipoUsuario.label_tag }}{{ form.TipoUsuario }}</div>
+</div>
+
+<button type="submit" class="submit-button">Guardar cambios</button>
+</form>
+
+{% endblock %}

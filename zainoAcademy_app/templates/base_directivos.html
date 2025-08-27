@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZainoAcademy</title>
+
+<!-- Fuentes e íconos -->
+    <link href="https://fonts.googleapis.com/css?family=Comfortaa:700|Varela:400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="icon" type="image/vnd.icon" href="{% static 'images/favicon/Favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'css/directivos/dashboard_directivos.css' %}">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Comfortaa", sans-serif;
+      background-color: #f5f6fa;
+      display: flex;
+      min-height: 100vh;
+      color: #4a4063;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      width: 260px;
+      background-color: #1e91d6;
+      padding: 2rem 1.2rem;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .logo img {
+      max-width: 150px;
+      margin-bottom: -1rem;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin-top: -3rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.7rem 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 20px;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .nav-icon {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+
+    .main-content {
+      margin-left: 260px;
+      width: calc(100% - 260px);
+      padding: 2rem;
+      background-color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .page-title {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #4a4063;
+      font-family: 'Comfortaa', sans-serif;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-icons .material-icons-outlined {
+      font-size: 22px;
+      color: #4a4063;
+      cursor: pointer;
+    }
+
+    .user-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #4a4063;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background-color: #d9d9d9;
+      border-radius: 50%;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1.4rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 8px;
+      font-family: "Comfortaa", sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: #4a4063;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #000;
+      border: 1px solid #000;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .divider-line {
+      width: 100%;
+      height: 4px;
+      background-color: #1e91d6;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .floating-alert {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      background-color: #4a4063;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      z-index: 9999;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      animation: fadeInOut 3s forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(-10px); }
+      10% { opacity: 1; transform: translateY(0); }
+      90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="{% static 'images/acudientes/Favicon.png' %}" alt="Logo Libro"/>
+            <img src="{% static 'images/acudientes/LogoNormal-removebg-preview.png' %}" alt="Logo Zaino Academy" />
+        </div>
+
+    <nav>
+            <ul class="nav-list">
+                
+                <li><a href="{% url 'dashboard_directivo' %}" class="nav-item active">
+                    <img src="{% static 'images/acudientes/inicio.png' %}" class="nav-icon" alt="Inicio"> Inicio
+                </a></li>
+
+                <li><a href="{% url 'crear_usuario' %}" class="nav-item">
+                    <img src="{% static '#' %}" class="nav-icon" alt="Nuevo Usuario"> Nuevo Usuario
+                </a></li>
+
+                <li><a href="{% url 'crear_matricula' %}" class="nav-item">
+                    <img src="#" class="nav-icon" alt="Matricula"> Matricula
+                </a></li>
+
+                <li><a href="{% url 'crear_curso' %}" class="nav-item">
+                    <img src="{% static '#' %}" class="nav-icon" alt="Curso"> Curso
+                </a></li>
+                
+                <li><a href="{% url 'crear_materia' %}" class="nav-item">
+                    <img src="{% static '#' %}" class="nav-icon" alt="Materia"> Materia
+                </a></li>
+                
+                <li><a href="{% url 'periodo_directivos' %}" class="nav-item">
+                    <img src="#" class="nav-icon" alt="Asignacion"> Asignacion
+                </a></li>
+            </ul>
+        </nav>
+
+
+    
+</aside>
+
+    <main class="main-content">
+        <header class="page-header">
+        <h1 class="page-title">{% block page_title %}Actividad{% endblock %}</h1>
+        <div class="header-icons">
+            <span class="material-icons-outlined" data-message="No hay mensajes nuevos">mail</span>
+            <span class="material-icons-outlined" data-message="Sin notificaciones pendientes">notifications</span>
+            <span class="user-name">Mr. Smith</span>
+            <div class="user-avatar"></div>
+        </div>
+    </header>
+
+    <div class="divider-line"></div>
+
+    {% block content %}
+    {% endblock %}
+    </main>
+
+    <script>
+        document.querySelectorAll('.header-icons .material-icons-outlined').forEach(icon => {
+        icon.addEventListener('click', () => {
+        const message = icon.getAttribute('data-message') || 'Acción no definida';
+        const alert = document.createElement('div');
+        alert.className = 'floating-alert';
+        alert.innerText = message;
+        document.body.appendChild(alert);
+        setTimeout(() => alert.remove(), 3000);
+        });
+        });
+    </script>
+</body>
+</html>
